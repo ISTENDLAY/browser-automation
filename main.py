@@ -1,6 +1,1 @@
-def main():
-    print("Hello from browser-automation!")
-
-
-if __name__ == "__main__":
-    main()
+"""Browser AI Agent — CLI entry point."""
