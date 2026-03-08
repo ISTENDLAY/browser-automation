@@ -1,0 +1,12 @@
+[project]
+name = "browser-automation"
+version = "1.0.0"
+description = "Autonomous Browser AI Agent — CLI app that controls a real browser to complete arbitrary tasks described in natural language"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "browser-use>=0.12.0",
+    "playwright",
+    "python-dotenv",
+    "rich",
+]
