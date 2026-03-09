@@ -8,15 +8,7 @@ import sys
 
 from agent.controller import AgentController
 from agent.models import StepRecord
-from cli.display import (
-    banner,
-    error,
-    step,
-    success,
-    task_complete,
-    task_failed,
-    warning,
-)
+from cli.display import banner, step, task_complete, task_failed, warning
 from cli.input import get_task
 from config import Config
 

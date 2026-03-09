@@ -7,8 +7,6 @@ import logging
 from collections.abc import Callable
 from pathlib import Path
 
-logger = logging.getLogger(__name__)
-
 from browser_use import Agent, BrowserSession, ChatOpenAI
 from browser_use.agent.views import AgentHistoryList
 
@@ -16,6 +14,8 @@ from agent.models import StepRecord, StepStatus, TaskExecution, TaskStatus
 from agent.prompts import SYSTEM_PROMPT
 from agent.tools import create_controller
 from config import Config
+
+logger = logging.getLogger(__name__)
 
 
 class AgentController:
