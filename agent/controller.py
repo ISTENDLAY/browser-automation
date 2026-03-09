@@ -30,16 +30,16 @@ class AgentController:
         )
         self._controller = create_controller(config)
         self._browser_session: BrowserSession | None = None
+        self._session_owner = True
 
-    async def _ensure_browser(self) -> BrowserSession:
-        if self._browser_session is None:
-            data_dir = Path(self._config.browser_data_dir)
-            data_dir.mkdir(parents=True, exist_ok=True)
-            self._browser_session = BrowserSession(
-                user_data_dir=str(data_dir),
-                headless=self._config.headless,
-            )
-        return self._browser_session
+    def _create_browser_session(self) -> BrowserSession:
+        data_dir = Path(self._config.browser_data_dir)
+        data_dir.mkdir(parents=True, exist_ok=True)
+        return BrowserSession(
+            user_data_dir=str(data_dir),
+            headless=self._config.headless,
+            keep_alive=True,
+        )
 
     async def run(
         self,
@@ -76,11 +76,12 @@ class AgentController:
         last_error: Exception | None = None
         for attempt in range(1, self._config.max_retries + 1):
             try:
-                session = await self._ensure_browser()
+                if self._browser_session is None:
+                    self._browser_session = self._create_browser_session()
                 agent = Agent(
                     task=task,
                     llm=self._llm,
-                    browser_session=session,
+                    browser_session=self._browser_session,
                     controller=self._controller,
                     extend_system_message=SYSTEM_PROMPT,
                     register_new_step_callback=_step_callback,
