@@ -6,6 +6,8 @@ import asyncio
 import sys
 
 from agent.controller import AgentController
+from cli.display import banner, task_failed
+from cli.input import get_task
 from config import Config
 
 
@@ -19,29 +21,23 @@ async def _run_task(controller: AgentController, task: str) -> None:
     except KeyboardInterrupt:
         print("\nInterrupted — stopping agent…")
     except Exception as exc:
-        print(f"\nError: {exc}", file=sys.stderr)
+        task_failed(str(exc))
 
 
 async def _main_loop() -> None:
     config = Config()
     config.validate()
 
+    banner(config.browser_data_dir, config.model)
+
     controller = AgentController(config)
 
     try:
         while True:
-            try:
-                task = input('\nEnter task (or "quit" to exit):\n> ').strip()
-            except (KeyboardInterrupt, EOFError):
-                print("\nBye!")
-                break
-
-            if not task:
-                continue
-            if task.lower() == "quit":
+            task = get_task()
+            if task is None:
                 print("Bye!")
                 break
-
             await _run_task(controller, task)
     finally:
         await controller.close()
