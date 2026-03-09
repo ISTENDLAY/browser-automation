@@ -9,6 +9,7 @@ from browser_use import Agent, BrowserSession, ChatOpenAI
 from browser_use.agent.views import AgentHistoryList
 
 from agent.prompts import SYSTEM_PROMPT
+from agent.tools import create_controller
 from config import Config
 
 
@@ -22,6 +23,7 @@ class AgentController:
             model=config.model,
             api_key=config.openai_api_key,
         )
+        self._controller = create_controller(config)
         self._browser_session: BrowserSession | None = None
 
     async def _ensure_browser(self) -> BrowserSession:
@@ -41,6 +43,7 @@ class AgentController:
             task=task,
             llm=self._llm,
             browser_session=session,
+            controller=self._controller,
             extend_system_message=SYSTEM_PROMPT,
         )
         history: AgentHistoryList = await agent.run(
