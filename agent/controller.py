@@ -50,7 +50,7 @@ class AgentController:
 
     async def close(self) -> None:
         if self._browser_session is not None:
-            await self._browser_session.close()
+            await self._browser_session.stop()
             self._browser_session = None
 
     def run_sync(self, task: str) -> str:
