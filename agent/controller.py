@@ -8,6 +8,7 @@ from pathlib import Path
 from browser_use import Agent, BrowserSession, ChatOpenAI
 from browser_use.agent.views import AgentHistoryList
 
+from agent.prompts import SYSTEM_PROMPT
 from config import Config
 
 
@@ -40,6 +41,7 @@ class AgentController:
             task=task,
             llm=self._llm,
             browser_session=session,
+            extend_system_message=SYSTEM_PROMPT,
         )
         history: AgentHistoryList = await agent.run(
             max_steps=self._config.max_steps,
