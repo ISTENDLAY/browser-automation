@@ -22,6 +22,9 @@ class Config:
     max_retries: int = 3
     human_intervention_timeout: int = 300
     max_steps: int = 25
+    use_vision: bool = False
+    flash_mode: bool = False
+    max_actions_per_step: int = 1
 
     def __post_init__(self) -> None:
         load_dotenv()
@@ -35,6 +38,9 @@ class Config:
             os.getenv("HUMAN_INTERVENTION_TIMEOUT", str(self.human_intervention_timeout))
         )
         self.max_steps = int(os.getenv("MAX_STEPS", str(self.max_steps)))
+        self.use_vision = os.getenv("USE_VISION", str(self.use_vision)).lower() in ("true", "1", "yes")
+        self.flash_mode = os.getenv("FLASH_MODE", str(self.flash_mode)).lower() in ("true", "1", "yes")
+        self.max_actions_per_step = int(os.getenv("MAX_ACTIONS_PER_STEP", str(self.max_actions_per_step)))
 
     @property
     def is_valid(self) -> bool:

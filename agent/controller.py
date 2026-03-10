@@ -85,6 +85,9 @@ class AgentController:
                     controller=self._controller,
                     extend_system_message=SYSTEM_PROMPT,
                     register_new_step_callback=_step_callback,
+                    use_vision=self._config.use_vision,
+                    flash_mode=self._config.flash_mode,
+                    max_actions_per_step=self._config.max_actions_per_step,
                 )
                 history: AgentHistoryList = await agent.run(
                     max_steps=self._config.max_steps,
